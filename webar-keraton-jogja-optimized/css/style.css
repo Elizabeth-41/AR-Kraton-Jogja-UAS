@@ -1,0 +1,97 @@
+/* =========================================================
+   WebAR Keraton Ngayogyakarta Hadiningrat - Stylesheet
+   ========================================================= */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #072216;
+  color: #f7f1e3;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Motif Halus Batik Kawung / Parang Keraton */
+.batik-keraton-bg {
+  background-color: #0d3b26;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cellipse cx='36' cy='18' rx='10' ry='16'/%3E%3Cellipse cx='36' cy='54' rx='10' ry='16'/%3E%3Cellipse cx='18' cy='36' rx='16' ry='10'/%3E%3Cellipse cx='54' cy='36' rx='16' ry='10'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%23d4af37' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Glassmorphism Keraton */
+.glass-keraton {
+  background: rgba(7, 34, 22, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  will-change: transform;
+}
+
+/* Studio Mode Backdrop */
+.studio-backdrop {
+  background: radial-gradient(circle at 50% 35%, #184f36 0%, #0b2c1d 55%, #05160e 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgba(7, 34, 22, 0.4); }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
+
+/* Bottom Sheet Transition & Overscroll Guard */
+#cultural-drawer {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: var(--safe-bottom);
+  will-change: transform;
+}
+
+#drawer-content {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#toast {
+  will-change: transform;
+}
+
+/* Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(212, 175, 55, 0.28);
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d4af37;
+  border: 2px solid #f7f1e3;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.65);
+}
+
+#qrcode img, #qrcode canvas {
+  margin: 0 auto;
+  border-radius: 10px;
+  display: block;
+}
+
+@keyframes pulsePrada {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+  50% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0); }
+}
+.pulse-prada { animation: pulsePrada 2.2s infinite; }
