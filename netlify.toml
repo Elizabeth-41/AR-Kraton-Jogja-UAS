@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain HTML/CSS/JS site: there is nothing to install or compile, so there is
+# no build command. The site lives in a subfolder, which is published as is.
+[build]
+  publish = "webar-keraton-jogja-optimized"
